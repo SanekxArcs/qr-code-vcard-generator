@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+@page {
+    margin: 10mm;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
         'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',

@@ -825,6 +825,10 @@ video {
   transition-duration: 300ms;
 }
 
+@page {
+  margin: 10mm;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
         'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
@@ -931,8 +935,28 @@ code {
     display: none;
   }
 
+  .print\:h-\[99vh\] {
+    height: 99vh;
+  }
+
+  .print\:h-auto {
+    height: auto;
+  }
+
   .print\:min-h-0 {
     min-height: 0px;
+  }
+
+  .print\:min-h-\[90mm\] {
+    min-height: 90mm;
+  }
+
+  .print\:w-full {
+    width: 100%;
+  }
+
+  .print\:flex-1 {
+    flex: 1 1 0%;
   }
 
   .print\:bg-white {
@@ -940,14 +964,13 @@ code {
     background-color: rgb(255 255 255 / var(--tw-bg-opacity));
   }
 
+  .print\:py-0 {
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+
   .print\:text-black {
     --tw-text-opacity: 1;
     color: rgb(0 0 0 / var(--tw-text-opacity));
-  }
-
-  .print\:shadow-none {
-    --tw-shadow: 0 0 #0000;
-    --tw-shadow-colored: 0 0 #0000;
-    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
   }
 }

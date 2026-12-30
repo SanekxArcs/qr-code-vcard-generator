@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import QRCode from "qrcode.react";
+import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
 
 // Byte capacity of the largest QR code (version 40), most error-resistant level first.
 const LEVELS = [
@@ -10,7 +10,7 @@ const LEVELS = [
 ];
 const MAX_BYTES = LEVELS[LEVELS.length - 1].maxBytes;
 
-// The canvas is drawn larger than it is shown so dense codes stay sharp on paper.
+// The canvas is drawn larger than it is shown so dense codes stay sharp in the PNG.
 const CANVAS_SIZE = 1280;
 
 const MODES = [
@@ -73,7 +73,7 @@ function QrCodeApp() {
     "px-4 py-2 shadow font-medium text-xl uppercase text-slate-100 bg-slate-700 rounded-md w-80 hover:bg-slate-200 hover:text-slate-700 hover:-translate-y-1 transition-all duration-300 print:hidden";
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-3 print:h-[99vh] print:w-full">
       <h1 className="px-2 mb-5 text-4xl font-bold text-center text-slate-800 dark:text-slate-100 print:hidden">
         QR-Code Generator
       </h1>
@@ -172,15 +172,15 @@ function QrCodeApp() {
       {hasData && level && (
         <>
           {isText && label.trim() !== "" && (
-            <p className="hidden text-xl font-bold text-center break-words w-80 print:block">
+            <p className="hidden text-xl font-bold text-center break-words print:block print:w-full">
               {label}
             </p>
           )}
           <div
-            className="overflow-hidden transition-all duration-300 rounded-md shadow w-80 h-80 hover:-translate-y-1 print:shadow-none"
+            className="overflow-hidden transition-all duration-300 rounded-md shadow w-80 h-80 hover:-translate-y-1 print:hidden"
             onClick={handleDownloadPng}
           >
-            <QRCode
+            <QRCodeCanvas
               id="qrcode"
               value={value}
               size={CANVAS_SIZE}
@@ -191,8 +191,15 @@ function QrCodeApp() {
               includeMargin={true}
             />
           </div>
+          {/* Print-only vector copy: fills the page space left by the label and text. */}
+          <QRCodeSVG
+            value={value}
+            level={level}
+            includeMargin={true}
+            className="hidden print:block print:w-full print:h-auto print:flex-1 print:min-h-[90mm]"
+          />
           {isText && printText && (
-            <p className="hidden font-mono text-xs whitespace-pre-wrap break-all w-80 print:block">
+            <p className="hidden font-mono text-xs whitespace-pre-wrap break-all print:block print:w-full">
               {text}
             </p>
           )}
