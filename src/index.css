@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("./assets/noto-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/geist-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark light;
+  --ground: 13 18 16;
+  --surface: 21 29 24;
+  --body: 247 248 244;
+  --muted: 163 175 167;
+  --line: 42 53 46;
+  --edge: 104 120 110;
+  --accent: 167 236 197;
+  --on-accent: 13 18 16;
+  --danger: 255 158 145;
+  --terrain: url("./assets/terrain-dark.svg");
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ground: 247 248 244;
+    --surface: 255 255 255;
+    --body: 13 18 16;
+    --muted: 82 94 87;
+    --line: 213 219 211;
+    --edge: 120 133 125;
+    --accent: 8 124 87;
+    --on-accent: 247 248 244;
+    --danger: 176 35 24;
+    --terrain: url("./assets/terrain-light.svg");
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-ground;
+    /* Keeps a focused field clear of the action bar on phones. */
+    scroll-padding-block: 5rem 7rem;
+  }
+
+  body {
+    @apply font-sans text-body antialiased;
+  }
+
+  /* Contour lines, faded out before they reach the form. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--terrain) center / cover no-repeat;
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 55%);
+    mask-image: linear-gradient(to bottom, black, transparent 55%);
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block w-full min-h-[48px] rounded-lg border border-edge bg-surface px-4 py-3 text-base text-body placeholder:text-muted focus:border-accent;
+    @apply focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-accent;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+
+  /* Grows with the text where the browser supports it, scrolls elsewhere. */
+  .field-auto {
+    field-sizing: content;
+    min-height: 6.5rem;
+    max-height: 22rem;
+  }
+
+  @media (min-width: 1024px) {
+    .field-auto {
+      min-height: 9rem;
+    }
+  }
+
+  /* On phones the action bar is fixed, so leave room to scroll past it. */
+  @media screen and (max-width: 1023.98px) {
+    body:has(.action-bar) {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  .action {
+    @apply flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-lg border border-edge bg-surface px-2 py-2 text-sm font-medium text-body hover:border-accent;
+  }
+
+  .action-primary {
+    @apply border-accent bg-accent text-on-accent hover:opacity-90;
+  }
+
+  .link-button {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-medium text-body hover:text-accent;
+  }
+}
+
+@page {
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body::before {
+    display: none;
+  }
+}

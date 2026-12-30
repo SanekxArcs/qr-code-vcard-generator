@@ -1,25 +1,52 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "id": "/",
+  "name": "QR Code Generator",
+  "short_name": "QR Codes",
+  "description": "Turn a contact, link, key or any text into a QR code to print or save. Works offline.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0D1210",
+  "background_color": "#0D1210",
+  "categories": ["utilities", "productivity"],
   "icons": [
+    { "src": "/icons/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icons/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icons/icon-512.png", "type": "image/png", "sizes": "512x512" },
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "logo192.png",
+      "src": "/icons/icon-maskable-512.png",
       "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "shortcuts": [
+    {
+      "name": "Text or key",
+      "url": "/?mode=text",
+      "icons": [{ "src": "/icons/icon-192.png", "type": "image/png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Contact",
+      "url": "/?mode=vcard",
+      "icons": [{ "src": "/icons/icon-192.png", "type": "image/png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/phone.png",
+      "type": "image/png",
+      "sizes": "1170x2532",
+      "form_factor": "narrow",
+      "label": "Text with its QR code on a phone"
+    },
+    {
+      "src": "/screenshots/desktop.png",
+      "type": "image/png",
+      "sizes": "1280x800",
+      "form_factor": "wide",
+      "label": "Text with its QR code on a computer"
+    }
+  ]
 }

@@ -2,16 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <% if (process.env.NODE_ENV === "production") { %>
+    <!-- The browser blocks requests to any other server, so typed text cannot leak. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <% } %>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0D1210" />
+    <meta
+      name="theme-color"
+      content="#F7F8F4"
+      media="(prefers-color-scheme: light)"
+    />
     <meta
       name="description"
-      content="Generate, download and print QR codes from contacts or any text, right in your browser"
+      content="Turn a contact, link, key or any text into a QR code to print or save. Works offline, and what you type never leaves your browser."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <meta name="apple-mobile-web-app-title" content="QR Codes" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="%PUBLIC_URL%/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/icons/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>QR-Code generator</title>
+    <title>QR Code Generator</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
