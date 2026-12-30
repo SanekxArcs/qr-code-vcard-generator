@@ -12,7 +12,7 @@ function App() {
       {waitingWorker && (
         <div
           role="status"
-          className="sticky top-2 z-20 mt-2 flex flex-wrap items-center justify-between gap-x-4 rounded-lg border border-accent bg-surface py-1 pl-4 pr-1 text-sm print:hidden"
+          className="banner sticky top-2 z-20 mt-2 flex flex-wrap items-center justify-between gap-x-4 rounded-lg border border-accent bg-surface py-1 pl-4 pr-1 text-sm print:hidden"
         >
           <span className="py-2">
             A new version is ready. Updating clears what you typed.
@@ -34,7 +34,7 @@ function App() {
         {installPrompt && (
           <button
             type="button"
-            className="link-button shrink-0 border border-edge bg-surface hover:border-accent"
+            className="pop link-button shrink-0 border border-edge bg-surface hover:border-accent"
             onClick={install}
           >
             <Icon name="download" />
@@ -49,7 +49,9 @@ function App() {
 
       <footer className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6 text-sm text-muted print:hidden">
         <p>
-          {offlineReady ? "Works offline on this device." : "Runs in your browser."}
+          {offlineReady
+            ? "Works offline on this device."
+            : "Runs in your browser."}
           {showIosHint && " To install, tap Share, then Add to Home Screen."}
         </p>
         <a
@@ -57,7 +59,10 @@ function App() {
           className="inline-flex min-h-[44px] items-center rounded"
         >
           <picture>
-            <source srcSet={madeByLight} media="(prefers-color-scheme: light)" />
+            <source
+              srcSet={madeByLight}
+              media="(prefers-color-scheme: light)"
+            />
             <img
               src={madeByDark}
               alt="Made by Sanekx Arcs"

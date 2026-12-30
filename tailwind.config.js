@@ -3,6 +3,8 @@ const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx}"],
+  // Touch screens keep :hover after a tap, so apply it only to real pointers.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

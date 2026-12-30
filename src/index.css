@@ -18,6 +18,7 @@
 
 :root {
   color-scheme: dark light;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ground: 13 18 16;
   --surface: 21 29 24;
   --body: 247 248 244;
@@ -76,6 +77,7 @@
 
 @layer components {
   .field {
+    @apply transition-colors duration-150;
     @apply block w-full min-h-[48px] rounded-lg border border-edge bg-surface px-4 py-3 text-base text-body placeholder:text-muted focus:border-accent;
     @apply focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-accent;
   }
@@ -105,6 +107,7 @@
   }
 
   .action {
+    @apply transition duration-150 active:scale-[0.96];
     @apply flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-lg border border-edge bg-surface px-2 py-2 text-sm font-medium text-body hover:border-accent;
   }
 
@@ -112,8 +115,157 @@
     @apply border-accent bg-accent text-on-accent hover:opacity-90;
   }
 
+  /* The marker slides between the two tabs. */
+  .segments-thumb {
+    @apply absolute inset-y-1 left-1 rounded-md bg-body;
+    width: calc(50% - 0.25rem);
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .segments[data-mode="text"] .segments-thumb {
+    transform: translateX(100%);
+  }
+
+  .meter {
+    @apply h-full rounded-full;
+    transform-origin: left;
+    transition: transform 250ms var(--ease-out), background-color 150ms;
+  }
+
+  .unfold {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .unfold > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
   .link-button {
+    @apply transition duration-150 active:scale-[0.96];
     @apply inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-medium text-body hover:text-accent;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The code comes out like paper from a printer. */
+  .sheet {
+    animation: feed 600ms var(--ease-out) backwards;
+  }
+
+  .unfold {
+    animation: unfold 260ms var(--ease-out) backwards;
+  }
+
+  /* Fields come from the side of the tab that was picked. */
+  .panel > * {
+    animation: slide 320ms var(--ease-out) backwards;
+  }
+
+  .panel[data-mode="vcard"] {
+    --from: -1.25rem;
+  }
+
+  .panel[data-mode="text"] {
+    --from: 1.25rem;
+  }
+
+  .panel > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .panel > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  .pop,
+  .show-code {
+    animation: pop 220ms var(--ease-out) backwards;
+  }
+
+  .banner {
+    animation: drop 350ms var(--ease-out) backwards;
+  }
+
+  .finders > g {
+    animation: pop 400ms var(--ease-out) backwards;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .finders > :nth-child(1) {
+    animation-delay: 150ms;
+  }
+
+  .finders > :nth-child(2) {
+    animation-delay: 230ms;
+  }
+
+  .finders > :nth-child(3) {
+    animation-delay: 310ms;
+  }
+
+  @media (max-width: 1023.98px) {
+    .action-bar {
+      animation: rise 350ms var(--ease-out) backwards;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segments-thumb,
+  .meter {
+    transition: none;
+  }
+
+  .action:active,
+  .link-button:active {
+    transform: none;
+  }
+}
+
+@keyframes feed {
+  from {
+    clip-path: inset(0 -2rem 100% -2rem);
+    transform: translateY(-1rem);
+  }
+  to {
+    clip-path: inset(0 -2rem -2rem -2rem);
+  }
+}
+
+@keyframes unfold {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
   }
 }
 
@@ -129,5 +281,13 @@
 
   body::before {
     display: none;
+  }
+
+  .unfold {
+    display: block;
+  }
+
+  .unfold > * {
+    overflow: visible;
   }
 }
